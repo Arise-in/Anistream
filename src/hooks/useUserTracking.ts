@@ -11,19 +11,19 @@ export function useUserTracking(channelId?: string) {
   const [isNewUser, setIsNewUser] = useState(false);
 
   useEffect(() => {
-    // 1. Visitor Tracking
     const trackVisitor = async () => {
-      let visitorId = localStorage.getItem(VISITOR_ID_KEY);
-      if (!visitorId) {
-        visitorId = uuidv4();
-        localStorage.setItem(VISITOR_ID_KEY, visitorId);
-        await supabase.from('visitors').insert([{ id: visitorId }]);
-      } else {
-        await supabase.from('visitors').update({ last_seen: new Date().toISOString() }).eq('id', visitorId);
-      }
-    };
+        let visitorId = localStorage.getItem(VISITOR_ID_KEY);
+        if (!visitorId) {
+          visitorId = uuidv4();
+          localStorage.setItem(VISITOR_ID_KEY, visitorId);
+        }
+        await supabase.from('visitors').upsert(
+          { id: visitorId, last_seen: new Date().toISOString() },
+          { onConflict: 'id' }
+        );
+      };
 
-    trackVisitor();
+      trackVisitor();
 
     // 2. Fetch Global Stats (Total Users/Visitors)
     const fetchStats = async () => {
