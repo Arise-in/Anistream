@@ -22,14 +22,9 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs["core-web-vitals"].rules,
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": "off",
-      "@next/next/no-html-link-for-pages": "off",
-    },
-    settings: {
-      next: {
-        rootDir: ".",
-      },
     },
   },
 );
