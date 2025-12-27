@@ -6,10 +6,10 @@ import { BrowserRouter, Routes, Route, useLocation, useParams } from "react-rout
 import { BackgroundPlayerProvider } from "@/contexts/BackgroundPlayerContext";
 import { SettingsProvider } from "@/contexts/SettingsContext";
 import { AnimatePresence } from "framer-motion";
-import ProvidersPage from "./pages/ProvidersPage";
-import ChannelsPage from "./pages/ChannelsPage";
-import PlayerPage from "./pages/PlayerPage";
-import NotFound from "./pages/NotFound";
+import ProvidersPage from "./views/ProvidersPage";
+import ChannelsPage from "./views/ChannelsPage";
+import PlayerPage from "./views/PlayerPage";
+import NotFound from "./views/NotFound";
 import BackgroundVideoPlayer from "./components/BackgroundVideoPlayer";
 import NowPlayingBanner from "./components/NowPlayingBanner";
 import HoverReceiver from "@/visual-edits/VisualEditsMessenger";
@@ -44,13 +44,13 @@ const App = () => (
           <Toaster />
           <Sonner />
           <HoverReceiver />
-            <BackgroundPlayerProvider>
-                <BrowserRouter>
-                  <BackgroundVideoPlayer />
-                  <NowPlayingBanner />
-                  <AnimatedRoutes />
-                </BrowserRouter>
-            </BackgroundPlayerProvider>
+          <BackgroundPlayerProvider>
+            <BrowserRouter>
+              <BackgroundVideoPlayer />
+              <NowPlayingBanner />
+              <AnimatedRoutes />
+            </BrowserRouter>
+          </BackgroundPlayerProvider>
         </TooltipProvider>
       </QueryClientProvider>
     </SecurityWrapper>
