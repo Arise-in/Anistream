@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "middleware": {},
+  "functions": {
+    "/api/proxy/route": {
+      "files": [
+        "server/server-reference-manifest.js",
+        "server/app/api/proxy/route_client-reference-manifest.js",
+        "server/middleware-build-manifest.js",
+        "server/middleware-react-loadable-manifest.js",
+        "server/next-font-manifest.js",
+        "server/interception-route-rewrite-manifest.js",
+        "server/edge-runtime-webpack.js",
+        "server/app/api/proxy/route.js"
+      ],
+      "name": "app/api/proxy/route",
+      "page": "/api/proxy/route",
+      "matchers": [
+        {
+          "regexp": "^/api/proxy$",
+          "originalSource": "/api/proxy"
+        }
+      ],
+      "wasm": [],
+      "assets": [],
+      "env": {
+        "__NEXT_BUILD_ID": "rwDEbMhDqQUZSiOSEgzNh",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "g/QyqhLbIScin7CS/qGyVOAjsT5kGZgMVkycSAVVDXg=",
+        "__NEXT_PREVIEW_MODE_ID": "6cdd8517abda02b27017579b2793eb4f",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "cdbe39fe45e020376f3a462cccda654a529430ef9887154ea89f70d990558d81",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "ae5aa94d13305013b112d5eb8b88908cf9bf3441db30763b73f4972d2f4b9565"
+      }
+    }
+  },
+  "sortedMiddleware": []
+}
