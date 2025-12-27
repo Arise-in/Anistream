@@ -1,7 +1,0 @@
-{
-  "/_not-found/page": "app/_not-found/page.js",
-  "/channels/[providerId]/page": "app/channels/[providerId]/page.js",
-  "/page": "app/page.js",
-  "/player/[channelId]/page": "app/player/[channelId]/page.js",
-  "/api/proxy/route": "app/api/proxy/route.js"
-}

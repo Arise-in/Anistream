@@ -22,4 +22,35 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# .env # Removed by Orchids to allow .env files
+
+# Next.js
+.next
+out
+
+# Build outputs
+dev-dist
+
+# Legacy Vite files (should not be committed)
+src/main.tsx
+src/main.tsx.bak
+src/App.tsx
+src/App.tsx.bak
+src/App.css
+src/index.css
+src/vite-env.d.ts
+index.html
+index.html.bak
+vite.config.ts
+vite.config.ts.bak
+vite.config.ts.timestamp*
+tsconfig.app.json
+tsconfig.node.json
+tsconfig.tsbuildinfo
+
+# Legacy views directory
+src/views/
+src/visual-edits/
+
+# Cloudflare
+wrangler.toml
+cloudflare.md
