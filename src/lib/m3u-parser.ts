@@ -240,48 +240,63 @@ export function parseM3U(content: string, providerId: string): Channel[] {
 }
 
 export async function fetchM3U(providerId: string): Promise<Channel[]> {
-  const url = `https://raw.githubusercontent.com/OtakuFlix/TESTS/main/${providerId}.m3u`;
+  const urls = [
+    `https://raw.githubusercontent.com/alex8875/m3u/main/${providerId}.m3u`,
+    `https://raw.githubusercontent.com/Arise-in/m3u/main/${providerId}.m3u`
+  ];
   
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch playlist: ${response.status}`);
+  let lastError: any = null;
+
+  for (const url of urls) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        lastError = new Error(`Failed to fetch from ${url}: ${response.status}`);
+        continue;
+      }
+      
+      const content = await response.text();
+      
+      // Check for error markers in the content
+      if (content.includes('error(1)') || content.includes('404: Not Found') || content.trim().length < 10) {
+        lastError = new Error(`Provider at ${url} is returning error content.`);
+        continue;
+      }
+      
+      return parseM3U(content, providerId);
+    } catch (error) {
+      console.error(`Error fetching M3U for ${providerId} from ${url}:`, error);
+      lastError = error;
     }
-    const content = await response.text();
-    
-    // Check for error markers in the content
-    if (content.includes('error(1)') || content.includes('404: Not Found') || content.trim().length < 10) {
-      throw new Error('Provider is currently offline or returning error content.');
-    }
-    
-    return parseM3U(content, providerId);
-  } catch (error) {
-    console.error(`Error fetching M3U for ${providerId}:`, error);
-    throw error;
   }
+  
+  throw lastError || new Error('All M3U providers failed or are offline.');
 }
 
 export async function checkProviderStatus(providerId: string): Promise<boolean> {
   if (providerId === 'aniflix') return true; // Anime provider usually has different logic
   
-  const url = `https://raw.githubusercontent.com/alex8875/m3u/main/${providerId}.m3u`;
-  try {
-    const response = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
-    if (!response.ok) return false;
-    
-    // If HEAD is okay, we might still want to check content if it's small, 
-    // but HEAD is faster for bulk checks. 
-    // However, GitHub returns 200 for some error pages, so let's do a quick GET with range if possible or just GET
-    const getRes = await fetch(url, { cache: 'no-cache' });
-    if (!getRes.ok) return false;
-    const text = await getRes.text();
-    if (text.includes('error(1)') || text.includes('404: Not Found') || text.trim().length < 10) {
-      return false;
+  const urls = [
+    `https://raw.githubusercontent.com/alex8875/m3u/main/${providerId}.m3u`,
+    `https://raw.githubusercontent.com/Arise-in/m3u/main/${providerId}.m3u`
+  ];
+
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { cache: 'no-cache' });
+      if (!response.ok) continue;
+      
+      const text = await response.text();
+      if (text.includes('error(1)') || text.includes('404: Not Found') || text.trim().length < 10) {
+        continue;
+      }
+      return true;
+    } catch {
+      continue;
     }
-    return true;
-  } catch {
-    return false;
   }
+  
+  return false;
 }
 
 export async function fetchAnimeData(): Promise<Anime[]> {
