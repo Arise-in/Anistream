@@ -46,9 +46,12 @@ export function SEO({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={siteTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+        <meta name="twitter:image" content={image} />
+        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+        <link rel="shortcut icon" href="/logo.svg" />
+        <link rel="apple-touch-icon" href="/logo.svg" />
 
-      {/* Canonical Link */}
+        {/* Canonical Link */}
       {url && <link rel="canonical" href={url} />}
     </Helmet>
   );

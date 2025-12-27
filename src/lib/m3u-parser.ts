@@ -240,7 +240,7 @@ export function parseM3U(content: string, providerId: string): Channel[] {
 }
 
 export async function fetchM3U(providerId: string): Promise<Channel[]> {
-  const url = `https://raw.githubusercontent.com/alex8875/m3u/main/${providerId}.m3u`;
+  const url = `https://raw.githubusercontent.com/OtakuFlix/TESTS/main/${providerId}.m3u`;
   
   try {
     const response = await fetch(url);

@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Anistream - Premium IPTV",
   description: "Experience premium IPTV streaming with Anistream.",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
