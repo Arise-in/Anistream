@@ -1,0 +1,9 @@
+name = "anistream"
+compatibility_date = "2024-11-18"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[vars]
+# Add your environment variables here
+VITE_SUPABASE_URL = "https://dohglfcrnxufisvpkowk.supabase.co"
+VITE_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvaGdsZmNybnh1ZmlzdnBrb3drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyMzQyMzEsImV4cCI6MjA4MTgxMDIzMX0.gGhmudV2bply7mQRRq3l25j5QmsV5EIRLsn8fRvLXls"
