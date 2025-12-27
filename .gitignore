@@ -31,6 +31,14 @@ out
 dev-dist
 
 # Legacy Vite files (should not be committed)
+vite.config.ts
+vite.config.ts.bak
+vite.config.ts.timestamp*
+tsconfig.app.json
+tsconfig.node.json
+tsconfig.tsbuildinfo
+index.html
+index.html.bak
 src/main.tsx
 src/main.tsx.bak
 src/App.tsx
@@ -38,19 +46,15 @@ src/App.tsx.bak
 src/App.css
 src/index.css
 src/vite-env.d.ts
-index.html
-index.html.bak
-vite.config.ts
-vite.config.ts.bak
-vite.config.ts.timestamp*
-tsconfig.app.json
-tsconfig.node.json
-tsconfig.tsbuildinfo
 
-# Legacy views directory
+# Legacy directories
 src/views/
 src/visual-edits/
 
-# Cloudflare
+# Cloudflare/Wrangler
 wrangler.toml
 cloudflare.md
+
+# Bun lockfiles (use npm/package-lock.json)
+bun.lock
+bun.lockb
