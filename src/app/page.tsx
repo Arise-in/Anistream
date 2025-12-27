@@ -7,7 +7,7 @@ import { Play, Clock, Tv } from 'lucide-react';
 import Header from '@/components/Header';
 import ProviderCard from '@/components/ProviderCard';
 import InstallPrompt from '@/components/InstallPrompt';
-import { PROVIDERS } from '@/lib/m3u-parser';
+import { PROVIDERS, checkProviderStatus } from '@/lib/m3u-parser';
 import dynamic from "next/dynamic";
 
 const MiniVideoPlayer = dynamic(() => import('@/components/MiniVideoPlayer'), { ssr: false });
@@ -66,9 +66,32 @@ export default function Home() {
   const { settings } = useSettings();
   const [recentChannels, setRecentChannels] = useState<RecentChannel[]>([]);
   const [isExpanding, setIsExpanding] = useState(false);
+  const [providerStatuses, setProviderStatuses] = useState<Record<string, 'working' | 'not-working' | 'checking'>>({});
 
   useEffect(() => {
     setRecentChannels(getRecentChannels());
+    
+    // Check provider statuses
+    const checkStatuses = async () => {
+      const statuses: Record<string, 'working' | 'not-working' | 'checking'> = {};
+      
+      // Initialize with checking
+      PROVIDERS.forEach(p => {
+        statuses[p.id] = 'checking';
+      });
+      setProviderStatuses({ ...statuses });
+
+      // Check in parallel
+      await Promise.all(PROVIDERS.map(async (p) => {
+        const isWorking = await checkProviderStatus(p.id);
+        setProviderStatuses(prev => ({
+          ...prev,
+          [p.id]: isWorking ? 'working' : 'not-working'
+        }));
+      }));
+    };
+
+    checkStatuses();
   }, []);
 
   // Lock orientation to portrait for the main app
@@ -231,6 +254,7 @@ export default function Home() {
                       provider={provider}
                       index={index}
                       isSelected={false}
+                      status={providerStatuses[provider.id]}
                       onClick={() => handleProviderSelect(provider.id)}
                     />
                   ))}
@@ -262,6 +286,7 @@ export default function Home() {
                     provider={provider}
                     index={index}
                     isSelected={false}
+                    status={providerStatuses[provider.id]}
                     onClick={() => handleProviderSelect(provider.id)}
                   />
                 ))}
