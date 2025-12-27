@@ -8,7 +8,7 @@ import Header from '@/components/Header';
 import ProviderCard from '@/components/ProviderCard';
 import InstallPrompt from '@/components/InstallPrompt';
 import MiniVideoPlayer from '@/components/MiniVideoPlayer';
-import { PROVIDERS, fetchM3U, type Channel } from '@/lib/m3u-parser';
+import { PROVIDERS, fetchM3U, checkProviderStatus, type Channel } from '@/lib/m3u-parser';
 import { getLastProvider } from '@/hooks/useLastProvider';
 import { useTVNavigation, focusFirstElement } from '@/hooks/useTVNavigation';
 import { useOrientation } from '@/hooks/useOrientation';
@@ -24,6 +24,27 @@ const ProvidersPage: React.FC = () => {
   const { settings } = useSettings();
   const recentChannels = useMemo(() => getRecentChannels(), []);
   const [isExpanding, setIsExpanding] = useState(false);
+  const [providerStatuses, setProviderStatuses] = useState<Record<string, 'working' | 'not-working' | 'checking'>>({});
+
+  // Check provider statuses on mount
+  useEffect(() => {
+    const checkAll = async () => {
+      // Initialize all as checking
+      const initial: Record<string, 'working' | 'not-working' | 'checking'> = {};
+      PROVIDERS.forEach(p => initial[p.id] = 'checking');
+      setProviderStatuses(initial);
+
+      // Check each provider
+      PROVIDERS.forEach(async (p) => {
+        const isWorking = await checkProviderStatus(p.id);
+        setProviderStatuses(prev => ({
+          ...prev,
+          [p.id]: isWorking ? 'working' : 'not-working'
+        }));
+      });
+    };
+    checkAll();
+  }, []);
 
   // Lock orientation to portrait for the main app
   useOrientation('portrait');
@@ -147,19 +168,25 @@ const ProvidersPage: React.FC = () => {
         
         <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-8 px-4 sm:px-0">
           {PROVIDERS.map((provider) => (
-            <div 
-              key={provider.id} 
-              onClick={() => router.push(`/channels/${provider.id}`)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  router.push(`/channels/${provider.id}`);
-                }
-              }}
-              tabIndex={0}
-              className="tv-focusable cursor-pointer outline-none"
-            >
-              <ProviderCard provider={provider} index={0} onClick={() => router.push(`/channels/${provider.id}`)} />
-            </div>
+              <div 
+                key={provider.id} 
+                onClick={() => router.push(`/channels/${provider.id}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    router.push(`/channels/${provider.id}`);
+                  }
+                }}
+                tabIndex={0}
+                className="tv-focusable cursor-pointer outline-none"
+              >
+                <ProviderCard 
+                  provider={provider} 
+                  index={0} 
+                  status={providerStatuses[provider.id]}
+                  onClick={() => router.push(`/channels/${provider.id}`)} 
+                />
+              </div>
+
           ))}
         </div>
       </main>

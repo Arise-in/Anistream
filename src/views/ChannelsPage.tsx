@@ -163,8 +163,9 @@ export default function ChannelsPage({ providerId: propProviderId }: { providerI
         setChannels(data);
       } catch (err) {
         console.error('Failed to load channels:', err);
-        setError('Failed to load list. Please try again.');
-        toast.error('Failed to load data');
+        const message = err instanceof Error ? err.message : 'Failed to load list. Please try again.';
+        setError(message);
+        toast.error(message);
       } finally {
         setLoading(false);
       }

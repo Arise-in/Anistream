@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { motion } from 'framer-motion';
-import { Tv, Smartphone, Star, Satellite, Waves, Zap, Monitor, PlayCircle, Globe, Flame, Antenna } from 'lucide-react';
+import { Tv, Smartphone, Star, Satellite, Waves, Zap, Monitor, PlayCircle, Globe, Flame, Antenna, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import type { Provider } from '@/lib/m3u-parser';
 import { useSettings } from '@/contexts/SettingsContext';
 
@@ -22,6 +22,7 @@ interface ProviderCardProps {
   provider: Provider;
   index: number;
   isSelected?: boolean;
+  status?: 'working' | 'not-working' | 'checking';
   onClick: () => void;
 }
 
@@ -29,6 +30,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = memo(({
   provider, 
   index, 
   isSelected,
+  status = 'checking',
   onClick 
 }) => {
     const isAniflix = provider.id === 'aniflix';
@@ -87,22 +89,39 @@ export const ProviderCard: React.FC<ProviderCardProps> = memo(({
                 )}
               </div>
             
-            {/* Provider name */}
-            <div className="text-center">
-              <h3 className={`text-[10px] xs:text-xs sm:text-base font-bold text-foreground/90 ${accentTextClass} transition-colors tracking-tight line-clamp-1`}>
-                {provider.displayName}
-              </h3>
-              {provider.category ? (
-                <p className="text-[7px] xs:text-[8px] sm:text-[10px] font-medium text-muted-foreground/60 mt-0.5 truncate">
-                  {provider.category}
-                </p>
-              ) : provider.channelCount !== undefined && (
-                <p className="text-[7px] xs:text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 mt-1">
-                  {provider.channelCount} Streams
-                </p>
-              )}
+              {/* Provider name */}
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-1.5 mb-0.5">
+                  <h3 className={`text-[10px] xs:text-xs sm:text-base font-bold text-foreground/90 ${accentTextClass} transition-colors tracking-tight line-clamp-1`}>
+                    {provider.displayName}
+                  </h3>
+                  {status === 'working' && (
+                    <CheckCircle2 className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-green-500" />
+                  )}
+                  {status === 'not-working' && (
+                    <AlertCircle className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-destructive" />
+                  )}
+                  {status === 'checking' && (
+                    <Loader2 className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-muted-foreground animate-spin" />
+                  )}
+                </div>
+                <div className="flex flex-col items-center">
+                  {status === 'not-working' && (
+                    <span className="text-[6px] xs:text-[7px] sm:text-[9px] font-black uppercase text-destructive tracking-widest mb-1">Provider Offline</span>
+                  )}
+                  {provider.category ? (
+                    <p className="text-[7px] xs:text-[8px] sm:text-[10px] font-medium text-muted-foreground/60 truncate">
+                      {provider.category}
+                    </p>
+                  ) : provider.channelCount !== undefined && (
+                    <p className="text-[7px] xs:text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 mt-1">
+                      {provider.channelCount} Streams
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
+
 
       {/* Subtle selection indicator */}
       <div className={`absolute inset-x-0 bottom-0 h-1 ${accentIndicatorClass} scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-300 origin-center`} />

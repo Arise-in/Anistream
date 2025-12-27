@@ -248,10 +248,39 @@ export async function fetchM3U(providerId: string): Promise<Channel[]> {
       throw new Error(`Failed to fetch playlist: ${response.status}`);
     }
     const content = await response.text();
+    
+    // Check for error markers in the content
+    if (content.includes('error(1)') || content.includes('404: Not Found') || content.trim().length < 10) {
+      throw new Error('Provider is currently offline or returning error content.');
+    }
+    
     return parseM3U(content, providerId);
   } catch (error) {
     console.error(`Error fetching M3U for ${providerId}:`, error);
     throw error;
+  }
+}
+
+export async function checkProviderStatus(providerId: string): Promise<boolean> {
+  if (providerId === 'aniflix') return true; // Anime provider usually has different logic
+  
+  const url = `https://raw.githubusercontent.com/alex8875/m3u/main/${providerId}.m3u`;
+  try {
+    const response = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+    if (!response.ok) return false;
+    
+    // If HEAD is okay, we might still want to check content if it's small, 
+    // but HEAD is faster for bulk checks. 
+    // However, GitHub returns 200 for some error pages, so let's do a quick GET with range if possible or just GET
+    const getRes = await fetch(url, { cache: 'no-cache' });
+    if (!getRes.ok) return false;
+    const text = await getRes.text();
+    if (text.includes('error(1)') || text.includes('404: Not Found') || text.trim().length < 10) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
