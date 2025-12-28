@@ -122,7 +122,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ channel, channels = [], onBac
             setShowControls(false);
             setShowVolumeSlider(false);
           }
-        }, 3000);
+        }, 5000);
       }, [showChannels, showSettings]);
 
       useEffect(() => {
@@ -602,6 +602,16 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ channel, channels = [], onBac
       }
     }, [showControls, showChannels, showSettings]);
 
+    // Handle focus when controls are hidden to ensure clean view on TV
+    useEffect(() => {
+      if (!showControls && !showChannels && !showSettings) {
+        const activeElement = document.activeElement as HTMLElement;
+        if (containerRef.current?.contains(activeElement)) {
+          activeElement.blur();
+        }
+      }
+    }, [showControls, showChannels, showSettings]);
+
     // Focus the active channel when the channel list is opened
     useEffect(() => {
       if (showChannels) {
@@ -823,7 +833,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ channel, channels = [], onBac
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: showControls ? 1 : 0, y: showControls ? 0 : -20 }}
         transition={{ duration: 0.2 }}
-        className="absolute top-0 left-0 right-0 z-10 p-4 sm:p-6 bg-gradient-to-b from-black/80 to-transparent pointer-events-auto"
+        className={`absolute top-0 left-0 right-0 z-10 p-4 sm:p-6 bg-gradient-to-b from-black/80 to-transparent ${showControls ? 'pointer-events-auto' : 'pointer-events-none'}`}
       >
             <div className="flex items-center gap-4">
               <button
@@ -861,7 +871,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ channel, channels = [], onBac
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: showControls ? 1 : 0, y: showControls ? 0 : 20 }}
         transition={{ duration: 0.2 }}
-        className="absolute bottom-0 left-0 right-0 z-10 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-auto"
+        className={`absolute bottom-0 left-0 right-0 z-10 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/50 to-transparent ${showControls ? 'pointer-events-auto' : 'pointer-events-none'}`}
       >
           <div className="flex items-center justify-between max-w-4xl mx-auto gap-2 sm:gap-4">
               <div className="flex items-center gap-2 sm:gap-3">
